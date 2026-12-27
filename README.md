@@ -25,6 +25,13 @@ npm test           # unit tests (protocol + studio feature tests)
 npm run check      # mp check + staleness gate
 ```
 
+Game docs:
+`npm run play` and `npm test` need nothing installed — the engine runtime is vendored
+(`vendor/engine/`, pinned in its VERSION file). Building the engine/skap (for e2e-style gates or
+studio work) is a one-time sequence — **skap builds BEFORE engine; `vendor-engine` is a ROOT
+script**: `cd skap && npm install && npm run build` → `cd ../engine && npm install && npm run build`
+→ root `npm run vendor-engine` → `npm run check` (ends `staleness: clean`).
+
 Game docs: `games/turnpike/README.md`, `games/turnpike/game.feedback.md`; playtest notes in
 `games/turnpike/playtests/`. Maintainers: `AGENTS.md` (multiplayer invariants).
 
